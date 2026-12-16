@@ -1,4 +1,5 @@
 const common = require('../../common');
+const aero = require('../../extra/aero');
 
 module.exports = () => {
     return {
@@ -23,24 +24,24 @@ module.exports = () => {
                 return false;
             }
             let ias = this.ias60(msg);
-            if (ias && ias > 500) {
+            if (ias !== undefined && ias > 500) {
                 return false;
             }
             let mach = this.mach60(msg);
-            if (mach && mach > 1) {
+            if (mach !== undefined && mach > 1) {
                 return false;
             }
-            let vr_baro = this.vr_60baro(msg);
-            if (vr_baro && Math.abs(vr_baro) > 6000) {
+            let vr_baro = this.vr60baro(msg);
+            if (vr_baro !== undefined && Math.abs(vr_baro) > 6000) {
                 return false;
             }
             let vr_ins = this.vr60ins(msg);
-            if (vr_ins && Math.abs(vr_ins) > 6000) {
+            if (vr_ins !== undefined && Math.abs(vr_ins) > 6000) {
                 return false;
             }
-            if (mach && ias && (common().df(msg) === 20)) {
+            if (mach !== undefined && ias !== undefined && (common().df(msg) === 20)) {
                 let alt = common().altcode(msg);
-                if (alt) {
+                if (alt !== undefined) {
                     let ias_ = aero.mach2cas(mach, alt * aero.ft) / aero.kts;
                     if(Math.abs(ias - ias_) > 20){
                         return false;
@@ -54,7 +55,7 @@ module.exports = () => {
             if(d.charAt(0) === "0"){
                 return undefined;
             }
-            let sign = parseInt(d.charAt(1)).toFixed(0);
+            let sign = parseInt(d.charAt(1));
             let value = common().bin2int(d.slice(2,12));
             if(sign){
                 value = value - 1024;
@@ -63,7 +64,7 @@ module.exports = () => {
             if(hdg < 0){
                 hdg = 360 + hdg;
             }
-            return Math.round(hdg);
+            return hdg;
         },
         ias60(msg){
             let d = common().hex2bin(common().data(msg));
@@ -77,15 +78,14 @@ module.exports = () => {
             if(d.charAt(23) === "0"){
                 return undefined;
             }
-            let mach = common().bin2int(d.slice(24,34) * 2.048 / 512.0);
-            return round(mach);
+            return common().bin2int(d.slice(24,34)) * 2.048 / 512.0;
         },
         vr60baro(msg){
             let d = common().hex2bin(common().data(msg));
             if(d.charAt(34) === "0"){
                 return undefined;
             }
-            let sign = parseInt(d.charAt(35)).toFixed(0);
+            let sign = parseInt(d.charAt(35));
             let value = Number(common().bin2int(d.slice(36,45)));
             if(value === 0 || value === 511){
                 return 0
@@ -100,7 +100,7 @@ module.exports = () => {
             if(d.charAt(45) === "0"){
                 return undefined;
             }
-            let sign = parseInt(d.charAt(46)).toFixed(0);
+            let sign = parseInt(d.charAt(46));
             let value = Number(common().bin2int(d.slice(47,56)));
             if(value === 0 || value === 511){
                 return 0;
