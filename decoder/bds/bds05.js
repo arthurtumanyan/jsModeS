@@ -89,7 +89,7 @@ module.exports = () => {
                 altcode = ((altbin.slice(0, 6) + "0") + altbin.slice(6));
                 alt = common().altitude(altcode);
             } else {
-                alt = (common().bin2int(altbin) * 3.28084);
+                alt = Math.trunc(common().bin2int(altbin) * 3.28084);
             }
             return alt;
         }
