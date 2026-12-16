@@ -69,3 +69,9 @@ test("bin2int and hex2int return numbers", () => {
 test("typecode", () => {
     assert.equal(common().typecode("8D406B902015A678D4D220AA4BDA"), 4);
 });
+
+test("icao from the parity of DF20 replies", () => {
+    assert.equal(common().icao("A0001839CA3800315800007448D9"), "400940");
+    assert.equal(common().icao("A000139381951536E024D4CCF6B5"), "3C4DD2");
+    assert.equal(common().icao("A000029CFFBAA11E2004727281F1"), "4243D0");
+});

@@ -96,7 +96,7 @@ module.exports = () => {
             } else if ([0, 4, 5, 16, 20, 21].includes(DF)) {
                 let c0 = this.crc(msg, true);
                 let c1 = parseInt(msg.toString().slice(-6), 16);
-                addr = Number(c0 ^ c1).toString();
+                addr = (c0 ^ c1).toString(16).toUpperCase().padStart(6, "0");
             }
             return addr;
         },
