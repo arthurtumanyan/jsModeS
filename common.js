@@ -98,39 +98,39 @@ module.exports = () => {
             }
             let icaoint = parseInt(icao, 16);
 
-            if (0x200000 < icaoint && icaoint < 0x27FFFF) {
+            if (0x200000 <= icaoint && icaoint <= 0x27FFFF) {
                 return false;  /* AFI */
             }
 
-            if (0x280000 < icaoint && icaoint < 0x28FFFF) {
+            if (0x280000 <= icaoint && icaoint <= 0x28FFFF) {
                 return false;  /* SAM */
             }
 
-            if (0x500000 < icaoint && icaoint < 0x5FFFFF) {
+            if (0x500000 <= icaoint && icaoint <= 0x5FFFFF) {
                 return false;  /* EUR, NAT */
             }
 
-            if (0x600000 < icaoint && icaoint < 0x67FFFF) {
+            if (0x600000 <= icaoint && icaoint <= 0x67FFFF) {
                 return false;  /* MID */
             }
 
-            if (0x680000 < icaoint && icaoint < 0x6F0000) {
+            if (0x680000 <= icaoint && icaoint <= 0x6F0000) {
                 return false;  /* ASIA */
             }
 
-            if (0x900000 < icaoint && icaoint < 0x9FFFFF) {
+            if (0x900000 <= icaoint && icaoint <= 0x9FFFFF) {
                 return false;  /* NAM, PAC */
             }
 
-            if (0xB00000 < icaoint && icaoint < 0xBFFFFF) {
+            if (0xB00000 <= icaoint && icaoint <= 0xBFFFFF) {
                 return false;  /* CAR */
             }
 
-            if (0xD00000 < icaoint && icaoint < 0xDFFFFF) {
+            if (0xD00000 <= icaoint && icaoint <= 0xDFFFFF) {
                 return false;  /* future */
             }
 
-            if (0xF00000 < icaoint && icaoint < 0xFFFFFF) {
+            if (0xF00000 <= icaoint && icaoint <= 0xFFFFFF) {
                 return false;  /* future */
             }
             return true;

@@ -85,3 +85,10 @@ test("bin2hex", () => {
     assert.equal(common().bin2hex("1101110"), "6E");
     assert.equal(common().bin2hex("0000111100000101"), "F05");
 });
+
+test("is_icao_assigned", () => {
+    assert.equal(common().is_icao_assigned("406B90"), true);
+    assert.equal(common().is_icao_assigned("200000"), false);
+    assert.equal(common().is_icao_assigned("27FFFF"), false);
+    assert.equal(common().is_icao_assigned("FFFFFF"), false);
+});
