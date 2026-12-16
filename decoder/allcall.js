@@ -1,10 +1,20 @@
 const common = require('../common');
+
+function checkdf(msg) {
+    let df = common().df(msg);
+    if (df !== 11) {
+        throw new Error("Incorrect downlink format, expect 11, got " + df);
+    }
+}
+
 module.exports = () => {
     return {
         icao(msg) {
+            checkdf(msg);
             return common().icao(msg);
         },
         interrogator(msg) {
+            checkdf(msg);
             let IC;
             let reminder = common().crc(msg);
             if (reminder > 79) {
@@ -17,6 +27,7 @@ module.exports = () => {
             return IC;
         },
         capability(msg){
+            checkdf(msg);
             let text = undefined;
             let msgbin = common().hex2bin(msg);
             let ca = Number(common().bin2int(msgbin.slice(5,8)));
