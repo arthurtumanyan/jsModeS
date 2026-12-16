@@ -1,10 +1,20 @@
 const common = require('../common');
+
+function checkdf(msg) {
+    let df = common().df(msg);
+    if (df !== 11) {
+        throw new Error("Incorrect downlink format, expect 11, got " + df);
+    }
+}
+
 module.exports = () => {
     return {
         icao(msg) {
+            checkdf(msg);
             return common().icao(msg);
         },
         interrogator(msg) {
+            checkdf(msg);
             let IC;
             let reminder = common().crc(msg);
             if (reminder > 79) {
@@ -17,6 +27,7 @@ module.exports = () => {
             return IC;
         },
         capability(msg){
+            checkdf(msg);
             let text = undefined;
             let msgbin = common().hex2bin(msg);
             let ca = Number(common().bin2int(msgbin.slice(5,8)));
@@ -27,9 +38,9 @@ module.exports = () => {
             }else if(ca === 5){
                 text = "level 2 transponder, ability to set CA to 7, airborne";
             }else if(ca === 6){
-                text = "evel 2 transponder, ability to set CA to 7, either airborne or ground";
+                text = "level 2 transponder, ability to set CA to 7, either airborne or ground";
             }else if(ca === 7){
-                text = "Downlink Request value is 0,or the Flight Status is 2, 3, 4 or 5, either airborne or on the ground"
+                text = "Downlink Request value is not 0, or the Flight Status is 2, 3, 4 or 5, and either airborne or on the ground";
             }
             return {ca ,text};
         },

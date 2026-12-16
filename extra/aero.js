@@ -26,6 +26,12 @@ function mach2tas(Mach, H) {
     return Mach * vsound(H);
 }
 
+function cas2tas(Vcas, H) {
+    let {p, rho} = atmos(H);
+    let qdyn = p0 * (Math.pow(1 + rho0 * Vcas * Vcas / (7 * p0), 3.5) - 1.0);
+    return Math.sqrt(7 * p / rho * (Math.pow(1 + qdyn / p, 2 / 7.0) - 1.0));
+}
+
 function tas2cas(Vtas, H) {
     let {p, rho} = atmos(H);
     let qdyn = p * (Math.pow(1 + rho * Vtas * Vtas / (7 * p), 3.5) - 1.0);
@@ -39,5 +45,7 @@ function mach2cas(Mach, H) {
 module.exports = {
     kts,
     ft,
+    mach2tas,
+    cas2tas,
     mach2cas,
 };

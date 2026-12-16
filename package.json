@@ -11,14 +11,12 @@
     "url": "git+https://github.com/arthurtumanyan/jsModeS.git"
   },
   "author": "",
-  "license": "ISC",
+  "license": "GPL-3.0-only",
   "bugs": {
     "url": "https://github.com/arthurtumanyan/jsModeS/issues"
   },
   "homepage": "https://github.com/arthurtumanyan/jsModeS#readme",
   "dependencies": {
-    "is-close": "^1.3.3",
-    "modes-crc": "^1.2.0",
-    "mqtt": "^4.2.6"
+    "is-close": "^1.3.3"
   }
 }

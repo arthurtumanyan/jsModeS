@@ -1,11 +1,17 @@
 const common = require('../common');
 const bds05 = require('./bds/bds05');
 const bds06 = require('./bds/bds06');
+const bds08 = require('./bds/bds08');
 const bds09 = require('./bds/bds09');
+const bds61 = require('./bds/bds61');
+const bds62 = require('./bds/bds62');
 const uncertainty = require('./uncertainty');
 
 module.exports = () => {
-    return {
+    return Object.assign({
+        airborne_position: bds05().airborne_position,
+        airborne_position_with_ref: bds05().airborne_position_with_ref,
+    }, bds06(), bds08(), bds09(), bds61(), bds62(), {
         df(msg) {
             return common().df(msg);
         },
@@ -223,5 +229,5 @@ module.exports = () => {
             }
             return {PE_RCu, PE_VPL, base};
         },
-    }
+    });
 }

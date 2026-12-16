@@ -34,3 +34,18 @@ test("surface position needs both reference coordinates", () => {
         "8CC8200A3AC8F009BCDEF2000000", "8FC8200A3AB8F5F893096B000000", 0, 2, -43.496),
         /reference position/);
 });
+
+test("register functions are available from the ADS-B decoder", () => {
+    const decoder = adsb();
+    assert.equal(decoder.callsign("8D406B902015A678D4D220AA4BDA"), "EZY85MH_");
+    assert.equal(decoder.category("8D406B902015A678D4D220AA4BDA"), 0);
+    assert.equal(decoder.altitude_diff("8D485020994409940838175B284F"), 550);
+    assert.equal(decoder.emergency_squawk("8DA2C1B6E112B600000000760759"), "6513");
+    assert.equal(decoder.selected_altitude("8DA05629EA21485CBF3F8CADAEEB").alt, 16992);
+    assert.deepEqual(
+        decoder.airborne_position("8D40621D58C382D690C8AC2863A7", "8D40621D58C386435CC412692AD6", 1, 0),
+        [52.2572021484375, 3.91937255859375]);
+    assert.deepEqual(decoder.surface_position_with_ref("8FC8200A3AB8F5F893096B000000", -43.5, 172.5),
+        [-43.48564406572762, 172.53941672188895]);
+    assert.equal(decoder.altitude("8D40058B58C901375147EFD09357"), 39000);
+});

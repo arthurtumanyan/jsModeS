@@ -90,8 +90,6 @@ module.exports = () => {
             return horizontal_mode;
         },
         selected_heading(msg) {
-            let hdg;
-            let hdg_sign;
             if (common().typecode(msg) !== 29) {
                 throw new Error("Not a target state and status message, expecting TC=29");
             }
@@ -101,12 +99,9 @@ module.exports = () => {
                 throw new Error("ADS-B version 1 target state and status message does not contain selected heading, use target angle instead");
             }
             if (parseInt(mb.charAt(29)) === 0) {
-                hdg = undefined;
-            } else {
-                hdg_sign = parseInt(mb.charAt(30));
-                hdg = (hdg_sign + 1) * Number(common().bin2int(mb.slice(31, 39))) * (180 / 256);
+                return undefined;
             }
-            return Math.round(hdg);
+            return common().bin2int(mb.slice(30, 39)) * 360 / 512;
         },
         target_angle(msg) {
             let angle;
@@ -150,13 +145,11 @@ module.exports = () => {
             if (subtype === 0) {
                 throw new Error("ADS-B version 1 target state and status message does not contain barometric pressure setting");
             }
-            let baro = Number(common().bin2int(mb.slice(20, 29)));
+            let baro = common().bin2int(mb.slice(20, 29));
             if (baro === 0) {
-                baro = undefined;
-            } else {
-                baro = 800 + (baro - 1) * 0.8;
+                return undefined;
             }
-            return Math.round(baro);
+            return 800 + (baro - 1) * 0.8;
         },
 
         autopilot(msg) {
@@ -262,7 +255,7 @@ module.exports = () => {
             if(subtype === 1){
                 throw new Error("ADS-B version 2 target state and status message does not contain TCAS/ACAS RA");
             }
-            return parseInt(mb.charAt(52) === 1);
+            return mb.charAt(52) === "1";
         },
         emergency_status(msg){
             if(common().typecode(msg) !== 29){

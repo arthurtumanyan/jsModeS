@@ -58,3 +58,19 @@ test("altitude rejects a message that is not an airborne position", () => {
     assert.throws(() => bds05().altitude("8D406B902015A678D4D220AA4BDA"),
         /8D406B902015A678D4D220AA4BDA: Not a airborn position message/);
 });
+
+test("GNSS height in whole feet", () => {
+    // 8D40058B58C901375147EFD09357 with typecode 20 and a height of 1000 m, parity not updated
+    assert.equal(bds05().altitude("8D40058BA03E81375147EFD09357"), 3280);
+});
+
+test("barometric altitude below sea level and small values", () => {
+    for (let [msg, alt] of [
+        ["8d484fde5803b647ecec4fcdd74f", -325],
+        ["8d4401e458058645a8ea90496290", 0],
+        ["8d346355580596459cea86756acc", 25],
+        ["8d343386581f06318ad4fecab734", 5000],
+    ]) {
+        assert.equal(bds05().altitude(msg), alt);
+    }
+});
