@@ -88,3 +88,10 @@ npm test
 
 The tests use the Node.js test runner, so Node.js 18 or newer is
 needed.
+
+## License
+
+jsModeS is a port of [pyModeS](https://github.com/junzis/pyModeS),
+Copyright (C) 2015 Junzi Sun (TU Delft), which is released under the
+GNU General Public License version 3. jsModeS is distributed under the
+same license; see [LICENSE](LICENSE).
