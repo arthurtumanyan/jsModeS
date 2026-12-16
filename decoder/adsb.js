@@ -15,26 +15,26 @@ module.exports = () => {
         typecode(msg) {
             return common().typecode(msg);
         },
-        position(msg0, msg1, t0, t1, lat_ref = undefined, lon_ref = undefined) {
+        position(msg0, msg1, t0, t1, lat_ref, lon_ref) {
             let tc0 = this.typecode(msg0);
             let tc1 = this.typecode(msg1);
             if ((tc0 >= 5 && tc0 <= 8) && (tc1 >= 5 && tc1 <= 8)) {
-                if (!lat_ref && !lon_ref) {
+                if (lat_ref === undefined || lat_ref === null || lon_ref === undefined || lon_ref === null) {
                     throw new Error("Surface position encountered, a reference position. lat/lon required. Location of receiver can be used.");
                 } else {
-                    return bds05().surface_position(msg0, msg1, t0, t1, lat_ref = undefined, lon_ref = undefined);
+                    return bds06().surface_position(msg0, msg1, t0, t1, lat_ref, lon_ref);
                 }
             } else if ((tc0 >= 9 && tc0 <= 18) && (tc1 >= 9 && tc1 <= 18)) {
-                return bds05().airborne_position(msg0, msg1, t0, t1, lat_ref = undefined, lon_ref = undefined);
+                return bds05().airborne_position(msg0, msg1, t0, t1);
             } else if ((tc0 >= 20 && tc0 <= 22) && (tc1 >= 20 && tc1 <= 22)) {
-                return bds05().airborne_position(msg0, msg1, t0, t1, lat_ref = undefined, lon_ref = undefined);
+                return bds05().airborne_position(msg0, msg1, t0, t1);
             } else {
                 throw new Error("Incorrect or inconsistent message types");
             }
         },
         position_with_ref(msg, lat_ref, lon_ref) {
             let tc = this.typecode(msg);
-            if (tc >= 5 && tc >= 8) {
+            if (tc >= 5 && tc <= 8) {
                 return bds06().surface_position_with_ref(msg, lat_ref, lon_ref);
             } else if ((tc >= 9 && tc <= 18) || (tc >= 20 && tc <= 22)) {
                 return bds05().airborne_position_with_ref(msg, lat_ref, lon_ref);
