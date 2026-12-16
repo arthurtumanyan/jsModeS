@@ -4,7 +4,7 @@ module.exports = () => {
     return {
         is53(msg){
             if(common().allzeros(msg)){
-                return undefined;
+                return false;
             }
             let d = common().hex2bin(common().data(msg));
             if(common().wrongstatus(d,1,3,12)){
@@ -23,19 +23,19 @@ module.exports = () => {
                 return false;
             }
             let ias = this.ias53(msg);
-            if(ias && ias > 500){
+            if(ias !== undefined && ias > 500){
                 return false;
             }
             let mach = this.mach53(msg);
-            if(mach && mach > 1){
+            if(mach !== undefined && mach > 1){
                 return false;
             }
             let tas = this.tas53(msg);
-            if(tas && tas > 500){
+            if(tas !== undefined && tas > 500){
                 return false;
             }
             let vr = this.vr53(msg);
-            if(vr && Math.abs(vr) > 8000){
+            if(vr !== undefined && Math.abs(vr) > 8000){
                 return false;
             }
             return true;
@@ -46,7 +46,7 @@ module.exports = () => {
           if(d.charAt(0) === "0"){
               return undefined;
           }
-          let sign = parseInt(d.charAt(1)).toFixed(0);
+          let sign = parseInt(d.charAt(1));
           let value = common().bin2int(d.slice(2,12));
           if(sign){
               value = value - 1024;
@@ -55,7 +55,7 @@ module.exports = () => {
           if(hdg < 0){
               hdg = 360 + hdg;
           }
-          return Math.round(hdg);
+          return hdg;
         },
 
         ias53(msg){
@@ -71,8 +71,7 @@ module.exports = () => {
             if(d.charAt(23) === "0"){
                 return undefined;
             }
-            let mach = common().bin2int(d.slice(24,33)) * 0.008;
-            return Math.round(mach);
+            return common().bin2int(d.slice(24,33)) * 0.008;
         },
 
         tas53(msg){
@@ -80,8 +79,7 @@ module.exports = () => {
             if(d.charAt(33) === "0"){
                 return undefined;
             }
-            let tas = common().bin2int(d.slice(34,46)) * 0.5;
-            return Math.round(tas);
+            return common().bin2int(d.slice(34,46)) * 0.5;
         },
 
         vr53(msg){
@@ -89,7 +87,7 @@ module.exports = () => {
             if(d.charAt(46) === "0"){
                 return undefined;
             }
-            let sign = parseInt(d.charAt(47)).toFixed(0);
+            let sign = parseInt(d.charAt(47));
             let value = Number(common().bin2int(d.slice(48,56)));
             if(value === 0 || value === 255){
                 return 0;

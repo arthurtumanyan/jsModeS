@@ -24,21 +24,21 @@ module.exports = () => {
             }
 
             let roll = this.roll50(msg);
-            if (roll && Math.abs(roll) > 50) {
+            if (roll !== undefined && Math.abs(roll) > 50) {
                 return false;
             }
 
             let gs = this.gs50(msg);
-            if (gs && gs > 600) {
+            if (gs !== undefined && gs > 600) {
                 return false;
             }
 
             let tas = this.tas50(msg);
-            if (tas && tas > 500) {
+            if (tas !== undefined && tas > 500) {
                 return false;
             }
 
-            if (gs && tas && (Math.abs(tas - gs) > 200)) {
+            if (gs !== undefined && tas !== undefined && (Math.abs(tas - gs) > 200)) {
                 return false;
             }
             return true;
@@ -53,8 +53,7 @@ module.exports = () => {
             if (sign) {
                 value = value - 512;
             }
-            let angle = value * 45 / 256;
-            return Math.round(angle);
+            return value * 45 / 256;
         },
         trk50(msg) {
             let d = common().hex2bin(common().data(msg));
@@ -70,7 +69,7 @@ module.exports = () => {
             if (trk < 0) {
                 trk = 360 + trk;
             }
-            return Math.round(trk);
+            return trk;
         },
         gs50(msg) {
             let d = common().hex2bin(common().data(msg));
@@ -92,8 +91,7 @@ module.exports = () => {
             if(sign){
                 value = value - 512;
             }
-            let angle = value * 8 / 256;
-            return Math.round(angle);
+            return value * 8 / 256;
         },
         tas50(msg){
             let d = common().hex2bin(common().data(msg));

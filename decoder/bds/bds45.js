@@ -68,7 +68,7 @@ module.exports = () => {
         ic45(msg){
             let d = common().hex2bin(common().data(msg));
             if(d.charAt(9) === "0"){
-                return false;
+                return undefined;
             }
             return common().bin2int(d.slice(10,12));
         },
@@ -86,15 +86,21 @@ module.exports = () => {
             if(sign){
                 value = value - 512;
             }
-            let temp = value * 0.25;
-            return Math.round(temp);
+            return value * 0.25;
+        },
+        p45(msg){
+            let d = common().hex2bin(common().data(msg));
+            if(d.charAt(26) === "0"){
+                return undefined;
+            }
+            return common().bin2int(d.slice(27,38));
         },
         rh45(msg){
             let d = common().hex2bin(common().data(msg));
             if(d.charAt(38) === "0"){
-                return false;
+                return undefined;
             }
-            return common().bin2int(d.slice(39,51));
+            return common().bin2int(d.slice(39,51)) * 16;
         }
     }
 }
