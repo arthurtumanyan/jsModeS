@@ -3,7 +3,7 @@ const common = require('../../common');
 module.exports = () => {
     return {
         is44(msg) {
-            if (common().allzeros()) {
+            if (common().allzeros(msg)) {
                 return false;
             }
             let d = common().hex2bin(common().data(msg));
@@ -23,11 +23,11 @@ module.exports = () => {
                 return false;
             }
 
-            let {speed, direction} = this.wind44(msg);
-            if (speed && speed > 250) {
+            let {speed} = this.wind44(msg);
+            if (speed !== undefined && speed > 250) {
                 return false;
             }
-            let {temp, temp2} = this.temp44(msg);
+            let {temp, temp_alternative: temp2} = this.temp44(msg);
             if (Math.min(temp, temp2) > 60 || Math.max(temp, temp2) < -80) {
                 return false;
             }
@@ -38,11 +38,11 @@ module.exports = () => {
             let d = common().hex2bin(common().data(msg));
             let status = parseInt(d.charAt(4));
             if (!status) {
-                return {undefined, undefined}
+                return {speed: undefined, direction: undefined};
             }
 
-            let speed = Math.round(common().bin2int(d.slice(5, 14)));
-            let direction = Math.round(common().bin2int(d.slice(14, 23)) * 180 / 256);
+            let speed = common().bin2int(d.slice(5, 14));
+            let direction = common().bin2int(d.slice(14, 23)) * 180 / 256;
             return {
                 speed, direction
             }
@@ -55,10 +55,7 @@ module.exports = () => {
                 value = value - 1024;
             }
             let temp = value * 0.25;
-            temp = Math.round(temp);
-
             let temp_alternative = value * 0.125;
-            temp_alternative = Math.round(temp_alternative);
 
             return {temp, temp_alternative};
         },
@@ -74,7 +71,7 @@ module.exports = () => {
             if (d.charAt(49) === "0") {
                 return undefined;
             }
-            return round(common().bin2int(d.slice(50, 56)) * 100 / 64);
+            return common().bin2int(d.slice(50, 56)) * 100 / 64;
         },
         turb44(msg) {
             let d = common().hex2bin(common().data(msg));
