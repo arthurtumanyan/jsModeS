@@ -20,14 +20,14 @@ module.exports = () => {
             let chars = String("#ABCDEFGHIJKLMNOPQRSTUVWXYZ#####_###############0123456789######");
             let d = common().hex2bin(common().data(msg));
             let cs = String("");
-            cs += chars.charAt(common.bin2int(d.slice(8,14)));
-            cs += chars.charAt(common.bin2int(d.slice(14,20)));
-            cs += chars.charAt(common.bin2int(d.slice(20,26)));
-            cs += chars.charAt(common.bin2int(d.slice(26,32)));
-            cs += chars.charAt(common.bin2int(d.slice(32,38)));
-            cs += chars.charAt(common.bin2int(d.slice(38,44)));
-            cs += chars.charAt(common.bin2int(d.slice(44,50)));
-            cs += chars.charAt(common.bin2int(d.slice(50,56)));
+            cs += chars.charAt(common().bin2int(d.slice(8,14)));
+            cs += chars.charAt(common().bin2int(d.slice(14,20)));
+            cs += chars.charAt(common().bin2int(d.slice(20,26)));
+            cs += chars.charAt(common().bin2int(d.slice(26,32)));
+            cs += chars.charAt(common().bin2int(d.slice(32,38)));
+            cs += chars.charAt(common().bin2int(d.slice(38,44)));
+            cs += chars.charAt(common().bin2int(d.slice(44,50)));
+            cs += chars.charAt(common().bin2int(d.slice(50,56)));
 
             return cs;
         }

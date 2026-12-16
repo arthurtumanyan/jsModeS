@@ -3,16 +3,18 @@ const common = require('../../common');
 module.exports = () => {
     return {
         category(msg) {
-            if (common().typecode(msg) < 1 || common().typecode(msg) > 4) {
-                throw new Error("Not an identification message: ", msg);
+            let tc = common().typecode(msg);
+            if (tc === undefined || tc < 1 || tc > 4) {
+                throw new Error(msg + ": Not an identification message");
             }
             let msgbin = common().hex2bin(msg);
             let mebin = msgbin.toString().slice(32, 87);
             return common().bin2int(mebin.toString().slice(5, 8));
         },
         callsign(msg) {
-            if (common().typecode(msg) < 1 || common().typecode(msg) > 4) {
-                throw new Error("Not an identification message: ", msg);
+            let tc = common().typecode(msg);
+            if (tc === undefined || tc < 1 || tc > 4) {
+                throw new Error(msg + ": Not an identification message");
             }
             const chars = String("#ABCDEFGHIJKLMNOPQRSTUVWXYZ#####_###############0123456789######");
             let msgbin = common().hex2bin(msg);
@@ -27,7 +29,7 @@ module.exports = () => {
             cs += chars.charAt(common().bin2int(csbin.slice(30, 36)));
             cs += chars.charAt(common().bin2int(csbin.slice(36, 42)));
             cs += chars.charAt(common().bin2int(csbin.slice(42, 48)));
-            cs = cs.replace("#", "");
+            cs = cs.replace(/#/g, "");
             return cs;
         }
     }

@@ -3,29 +3,21 @@ const is_close = require("is-close");
 
 module.exports = () => {
     return {
-        hex2bin(hextstr) {
-            let splitted = hextstr.split('');
+        hex2bin(hexstr) {
             let hex2binstr = String("");
-            for (let pos = 0; pos < splitted.length; pos += 2) {
-                let binary = parseInt((splitted[pos] + splitted[pos + 1]), 16).toString(2).padStart(8, 0);
-                hex2binstr += binary;
+            for (let pos = 0; pos < hexstr.length; pos++) {
+                hex2binstr += parseInt(hexstr.charAt(pos), 16).toString(2).padStart(4, "0");
             }
             return hex2binstr;
         },
         hex2int(hexstr) {
-            return parseInt(hexstr, 16).toFixed(0);
+            return parseInt(hexstr, 16);
         },
         bin2int(binstr) {
-            return parseInt(binstr, 2).toFixed(0);
+            return parseInt(binstr, 2);
         },
         bin2hex(binstr) {
-            let splitted = binstr.split('');
-            let bin2hexstr = String("");
-            for (let pos = 0; pos < binstr.length; pos += 8) {
-                let hex = parseInt(splitted[pos] + splitted[pos + 1] + splitted[pos + 2] + splitted[pos + 3] + splitted[pos + 4] + splitted[pos + 5] + splitted[pos + 6] + splitted[pos + 7], 2).toString(16).toUpperCase();
-                bin2hexstr += hex;
-            }
-            return bin2hexstr;
+            return BigInt("0b" + binstr).toString(16).toUpperCase();
         },
         df(msg) {
             let dfbin = this.hex2bin(msg.toString().slice(0, 2));
@@ -96,7 +88,7 @@ module.exports = () => {
             } else if ([0, 4, 5, 16, 20, 21].includes(DF)) {
                 let c0 = this.crc(msg, true);
                 let c1 = parseInt(msg.toString().slice(-6), 16);
-                addr = Number(c0 ^ c1).toString();
+                addr = (c0 ^ c1).toString(16).toUpperCase().padStart(6, "0");
             }
             return addr;
         },
@@ -106,39 +98,39 @@ module.exports = () => {
             }
             let icaoint = parseInt(icao, 16);
 
-            if (0x200000 < icaoint && icaoint < 0x27FFFF) {
+            if (0x200000 <= icaoint && icaoint <= 0x27FFFF) {
                 return false;  /* AFI */
             }
 
-            if (0x280000 < icaoint && icaoint < 0x28FFFF) {
+            if (0x280000 <= icaoint && icaoint <= 0x28FFFF) {
                 return false;  /* SAM */
             }
 
-            if (0x500000 < icaoint && icaoint < 0x5FFFFF) {
+            if (0x500000 <= icaoint && icaoint <= 0x5FFFFF) {
                 return false;  /* EUR, NAT */
             }
 
-            if (0x600000 < icaoint && icaoint < 0x67FFFF) {
+            if (0x600000 <= icaoint && icaoint <= 0x67FFFF) {
                 return false;  /* MID */
             }
 
-            if (0x680000 < icaoint && icaoint < 0x6F0000) {
+            if (0x680000 <= icaoint && icaoint <= 0x6F0000) {
                 return false;  /* ASIA */
             }
 
-            if (0x900000 < icaoint && icaoint < 0x9FFFFF) {
+            if (0x900000 <= icaoint && icaoint <= 0x9FFFFF) {
                 return false;  /* NAM, PAC */
             }
 
-            if (0xB00000 < icaoint && icaoint < 0xBFFFFF) {
+            if (0xB00000 <= icaoint && icaoint <= 0xBFFFFF) {
                 return false;  /* CAR */
             }
 
-            if (0xD00000 < icaoint && icaoint < 0xDFFFFF) {
+            if (0xD00000 <= icaoint && icaoint <= 0xDFFFFF) {
                 return false;  /* future */
             }
 
-            if (0xF00000 < icaoint && icaoint < 0xFFFFFF) {
+            if (0xF00000 <= icaoint && icaoint <= 0xFFFFFF) {
                 return false;  /* future */
             }
             return true;

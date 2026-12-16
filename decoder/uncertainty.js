@@ -1,7 +1,6 @@
 "use strict"
 
 const NA = undefined;
-module.exports = NA;
 
 const TC_NUCp_lookup = {
     0: 0,
@@ -23,7 +22,6 @@ const TC_NUCp_lookup = {
     21: 8,
     22: 0,
 }
-module.exports = TC_NUCp_lookup;
 
 const TC_NICv1_lookup = {
     5: 11,
@@ -44,7 +42,6 @@ const TC_NICv1_lookup = {
     21: 10,
     22: 0,
 }
-module.exports = TC_NICv1_lookup;
 
 const TC_NICv2_lookup = {
     5: 11,
@@ -65,7 +62,6 @@ const TC_NICv2_lookup = {
     21: 10,
     22: 0,
 }
-module.exports = TC_NICv2_lookup;
 
 const NUCp = {
     9: {"HPL": 7.5, "RCu": 3, "RCv": 4},
@@ -79,7 +75,6 @@ const NUCp = {
     1: {"HPL": 37040, "RCu": 18520, "RCv": NA},
     0: {"HPL": NA, "RCu": NA, "RCv": NA},
 }
-module.exports = NUCp;
 
 const NUCv = {
     0: {"HVE": NA, "VVE": NA},
@@ -88,7 +83,6 @@ const NUCv = {
     3: {"HVE": 1, "VVE": 1.5},
     4: {"HVE": 0.3, "VVE": 0.46},
 }
-module.exports = NUCv;
 
 const NACp = {
     11: {"EPU": 3, "VEPU": 4},
@@ -104,7 +98,6 @@ const NACp = {
     1: {"EPU": 18520, "VEPU": NA},
     0: {"EPU": NA, "VEPU": NA},
 }
-module.exports = NACp;
 
 const NACv = {
     0: {"HFOMr": NA, "VFOMr": NA},
@@ -113,7 +106,6 @@ const NACv = {
     3: {"HFOMr": 1, "VFOMr": 1.5},
     4: {"HFOMr": 0.3, "VFOMr": 0.46},
 }
-module.exports = NACv;
 
 const SIL = {
     3: {"PE_RCu": 1e-7, "PE_VPL": 2e-7},
@@ -121,7 +113,6 @@ const SIL = {
     1: {"PE_RCu": 1e-3, "PE_VPL": 1e-3},
     0: {"PE_RCu": NA, "PE_VPL": NA},
 }
-module.exports = SIL;
 
 const NICv1 = {
 // NIC is used as the index at second Level
@@ -138,7 +129,6 @@ const NICv1 = {
     1: {0: {"Rc": 37000, "VPL": NA}},
     0: {0: {"Rc": NA, "VPL": NA}},
 }
-module.exports = NICv1;
 
 const NICv2 = {
 // Decimal value of [NICa NICb/NICc] is used as the index at second Level
@@ -155,4 +145,16 @@ const NICv2 = {
     1: {0: {"Rc": 37000}},
     0: {0: {"Rc": NA}},
 }
-module.exports = NICv2;
+module.exports = {
+    NA,
+    TC_NUCp_lookup,
+    TC_NICv1_lookup,
+    TC_NICv2_lookup,
+    NUCp,
+    NUCv,
+    NACp,
+    NACv,
+    SIL,
+    NICv1,
+    NICv2,
+};
