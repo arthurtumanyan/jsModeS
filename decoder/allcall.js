@@ -38,9 +38,9 @@ module.exports = () => {
             }else if(ca === 5){
                 text = "level 2 transponder, ability to set CA to 7, airborne";
             }else if(ca === 6){
-                text = "evel 2 transponder, ability to set CA to 7, either airborne or ground";
+                text = "level 2 transponder, ability to set CA to 7, either airborne or ground";
             }else if(ca === 7){
-                text = "Downlink Request value is 0,or the Flight Status is 2, 3, 4 or 5, either airborne or on the ground"
+                text = "Downlink Request value is not 0, or the Flight Status is 2, 3, 4 or 5, and either airborne or on the ground";
             }
             return {ca ,text};
         },

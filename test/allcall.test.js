@@ -17,3 +17,11 @@ test("rejects other downlink formats", () => {
         assert.throws(() => allcall()[f](adsb), /expect 11, got 17/);
     }
 });
+
+test("capability text", () => {
+    // Synthetic replies, parity not set
+    assert.equal(allcall().capability("5E484FDE000000").text,
+        "level 2 transponder, ability to set CA to 7, either airborne or ground");
+    assert.equal(allcall().capability("5F484FDE000000").text,
+        "Downlink Request value is not 0, or the Flight Status is 2, 3, 4 or 5, and either airborne or on the ground");
+});
