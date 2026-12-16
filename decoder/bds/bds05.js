@@ -26,8 +26,8 @@ module.exports = () => {
             air_d_lat_even = (360 / 60);
             air_d_lat_odd = (360 / 59);
             j = common().floor((((59 * cprlat_even) - (60 * cprlat_odd)) + 0.5));
-            lat_even = Number.parseFloat((air_d_lat_even * ((j % 60) + cprlat_even)));
-            lat_odd = Number.parseFloat((air_d_lat_odd * ((j % 59) + cprlat_odd)));
+            lat_even = Number.parseFloat((air_d_lat_even * ((((j % 60) + 60) % 60) + cprlat_even)));
+            lat_odd = Number.parseFloat((air_d_lat_odd * ((((j % 59) + 59) % 59) + cprlat_odd)));
             if ((lat_even >= 270)) {
                 lat_even = (lat_even - 360);
             }
@@ -40,20 +40,20 @@ module.exports = () => {
             if ((t0 > t1)) {
                 lat = lat_even;
                 nl = common().cprNL(lat);
-                ni = max((common().cprNL(lat) - 0), 1);
+                ni = Math.max((common().cprNL(lat) - 0), 1);
                 m = common().floor((((cprlon_even * (nl - 1)) - (cprlon_odd * nl)) + 0.5));
-                lon = ((360 / ni) * ((m % ni) + cprlon_even));
+                lon = ((360 / ni) * ((((m % ni) + ni) % ni) + cprlon_even));
             } else {
                 lat = lat_odd;
                 nl = common().cprNL(lat);
-                ni = max((common().cprNL(lat) - 1), 1);
+                ni = Math.max((common().cprNL(lat) - 1), 1);
                 m = common().floor((((cprlon_even * (nl - 1)) - (cprlon_odd * nl)) + 0.5));
-                lon = ((360 / ni) * ((m % ni) + cprlon_odd));
+                lon = ((360 / ni) * ((((m % ni) + ni) % ni) + cprlon_odd));
             }
             if ((lon > 180)) {
                 lon = (lon - 360);
             }
-            return [round(lat, 5), round(lon, 5)];
+            return [lat, lon];
         },
 
         airborne_position_with_ref(msg, lat_ref, lon_ref) {
@@ -63,25 +63,25 @@ module.exports = () => {
             cprlat = (common().bin2int(mb.slice(22, 39)) / 131072);
             cprlon = (common().bin2int(mb.slice(39, 56)) / 131072);
             i = Number.parseInt(mb[21]);
-            lat = (i ? (360 / 59) : (360 / 60));
-            j = (common().floor((lat_ref / lat)) + common().floor(((0.5 + ((lat_ref % lat) / lat)) - cprlat)));
-            lat = (lat * (j + cprlat));
+            d_lat = (i ? (360 / 59) : (360 / 60));
+            j = common().floor(0.5 + lat_ref / d_lat - cprlat);
+            lat = (d_lat * (j + cprlat));
             ni = (common().cprNL(lat) - i);
             if ((ni > 0)) {
-                lon = (360 / ni);
+                d_lon = (360 / ni);
             } else {
-                lon = 360;
+                d_lon = 360;
             }
-            m = (common().floor((lon_ref / lon)) + common().floor(((0.5 + ((lon_ref % lon) / lon)) - cprlon)));
-            lon = (lon * (m + cprlon));
-            return [round(lat, 5), round(lon, 5)];
+            m = common().floor(0.5 + lon_ref / d_lon - cprlon);
+            lon = (d_lon * (m + cprlon));
+            return [lat, lon];
         },
 
         altitude(msg) {
             let alt, altbin, altcode, mb, tc;
             tc = common().typecode(msg);
             if ((((tc < 9) || (tc === 19)) || (tc > 22))) {
-                throw new Error(("%s: Not a airborn position message" % msg));
+                throw new Error(msg + ": Not a airborn position message");
             }
             mb = common().hex2bin(msg).slice(32);
             altbin = mb.slice(8, 20);
