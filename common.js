@@ -13,10 +13,10 @@ module.exports = () => {
             return hex2binstr;
         },
         hex2int(hexstr) {
-            return parseInt(hexstr, 16).toFixed(0);
+            return parseInt(hexstr, 16);
         },
         bin2int(binstr) {
-            return parseInt(binstr, 2).toFixed(0);
+            return parseInt(binstr, 2);
         },
         bin2hex(binstr) {
             let splitted = binstr.split('');

@@ -60,3 +60,12 @@ test("gray2alt", () => {
     assert.equal(common().gray2alt("10000000011"), 126600);
     assert.equal(common().gray2alt("10000000001"), 126700);
 });
+
+test("bin2int and hex2int return numbers", () => {
+    assert.equal(common().bin2int("101"), 5);
+    assert.equal(common().hex2int("1F"), 31);
+});
+
+test("typecode", () => {
+    assert.equal(common().typecode("8D406B902015A678D4D220AA4BDA"), 4);
+});
