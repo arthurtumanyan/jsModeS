@@ -3,12 +3,10 @@ const is_close = require("is-close");
 
 module.exports = () => {
     return {
-        hex2bin(hextstr) {
-            let splitted = hextstr.split('');
+        hex2bin(hexstr) {
             let hex2binstr = String("");
-            for (let pos = 0; pos < splitted.length; pos += 2) {
-                let binary = parseInt((splitted[pos] + splitted[pos + 1]), 16).toString(2).padStart(8, 0);
-                hex2binstr += binary;
+            for (let pos = 0; pos < hexstr.length; pos++) {
+                hex2binstr += parseInt(hexstr.charAt(pos), 16).toString(2).padStart(4, "0");
             }
             return hex2binstr;
         },
@@ -19,13 +17,7 @@ module.exports = () => {
             return parseInt(binstr, 2);
         },
         bin2hex(binstr) {
-            let splitted = binstr.split('');
-            let bin2hexstr = String("");
-            for (let pos = 0; pos < binstr.length; pos += 8) {
-                let hex = parseInt(splitted[pos] + splitted[pos + 1] + splitted[pos + 2] + splitted[pos + 3] + splitted[pos + 4] + splitted[pos + 5] + splitted[pos + 6] + splitted[pos + 7], 2).toString(16).toUpperCase();
-                bin2hexstr += hex;
-            }
-            return bin2hexstr;
+            return BigInt("0b" + binstr).toString(16).toUpperCase();
         },
         df(msg) {
             let dfbin = this.hex2bin(msg.toString().slice(0, 2));

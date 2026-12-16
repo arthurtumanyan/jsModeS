@@ -75,3 +75,13 @@ test("icao from the parity of DF20 replies", () => {
     assert.equal(common().icao("A000139381951536E024D4CCF6B5"), "3C4DD2");
     assert.equal(common().icao("A000029CFFBAA11E2004727281F1"), "4243D0");
 });
+
+test("hex2bin keeps four bits per hex digit", () => {
+    assert.equal(common().hex2bin("ABC"), "101010111100");
+});
+
+test("bin2hex", () => {
+    assert.equal(common().bin2hex("01101110"), "6E");
+    assert.equal(common().bin2hex("1101110"), "6E");
+    assert.equal(common().bin2hex("0000111100000101"), "F05");
+});
